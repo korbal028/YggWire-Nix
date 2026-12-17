@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=YggWire
+Comment=VPN through Yggdrasil
+Exec=yggwire
+Icon=yggwire
+Categories=Network;
+Terminal=false
