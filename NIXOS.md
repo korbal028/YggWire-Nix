@@ -18,15 +18,14 @@ DNS, системной группы и polkit. Запускайте GUI обы�
 
 ### Установка из удалённого репозитория
 
-В примере `OWNER/REPOSITORY` — владелец и имя опубликованного GitHub-репозитория;
-замените их реальными значениями. Это шаблон адреса, а не существующий репозиторий.
-Файл `flake.nix` должен находиться в корне репозитория.
+Пакет опубликован в [korbal028/YggWire-Nix](https://github.com/korbal028/YggWire-Nix).
+Nix загружает его напрямую из репозитория; скачивать папку проекта вручную не нужно.
 
 Добавьте input и модуль в существующий `/etc/nixos/flake.nix`:
 
 ```nix
 {
-  inputs.yggwire.url = "github:OWNER/REPOSITORY";
+  inputs.yggwire.url = "github:korbal028/YggWire-Nix/master";
 
   outputs = { nixpkgs, yggwire, ... }: {
     nixosConfigurations.my-host = nixpkgs.lib.nixosSystem {
@@ -57,7 +56,7 @@ Nix сам скачает исходники и соберёт пакет в Nix
 Для запуска GUI без установки системного модуля:
 
 ```sh
-nix run github:OWNER/REPOSITORY
+nix run github:korbal028/YggWire-Nix/master
 ```
 
 Для VPN-подключения на NixOS всё равно нужен модуль, описанный выше.

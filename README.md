@@ -8,6 +8,19 @@
 systemd-resolved и группу `yggwire`. Поддерживаются x86_64-linux и aarch64-linux.
 На NixOS используйте нативный пакет, описанный в этой инструкции.
 
+Для установки из GitHub добавьте в существующий flake input:
+
+```nix
+inputs.yggwire.url = "github:korbal028/YggWire-Nix/master";
+```
+
+В `outputs` добавьте аргумент `yggwire`, в список модулей системы —
+`yggwire.nixosModules.default`, а в конфигурацию —
+`services.yggwire.enable = true;`. Затем выполните `sudo nixos-rebuild switch`
+с обычными для вашей системы параметрами flake.
+Полный пример и обновление пакета: [NIXOS.md](NIXOS.md).
+Копировать исходники в `/etc/nixos` не требуется.
+
 Клиент WireGuard поверх встроенного Yggdrasil: Linux AppImage, Windows 10 x64,
 Android 8+ (ARM64 и x86_64). Клиенту не нужны установленные Yggdrasil и WireGuard.
 Интернет-трафик IPv4, включая UDP и DNS, выходит через VPS. Публичный IPv6
